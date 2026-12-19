@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dev Gothi — VLSI Engineering Student | Portfolio</title>
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <meta
+    name="description"
+    content="Portfolio of Dev Gothi — Electronics &amp; VLSI Engineering student at SVNIT Surat. Exploring Verilog, SystemVerilog, FPGA design, Python, C, SQL, and data analysis."
+  />
+  <meta
+    name="keywords"
+    content="Dev Gothi, VLSI Engineering, SVNIT Surat, Verilog, SystemVerilog, FPGA, RTL Design, Xilinx Vivado, LTspice, Python, C, SQL, Data Analysis, Portfolio"
+  />
+  <meta name="author" content="Dev Gothi" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#060d18" />
+  <!-- Replace https://your-domain.com with your actual Vercel/custom domain -->
+  <link rel="canonical" href="https://your-domain.com/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dev Gothi" />
+  <meta property="og:title" content="Dev Gothi — VLSI Engineering Student | Portfolio" />
+  <meta
+    property="og:description"
+    content="Electronics &amp; VLSI Engineering student at SVNIT Surat. RTL design, Verilog, SystemVerilog, FPGA projects, Python, C, and data analysis."
+  />
+  <meta property="og:url" content="https://your-domain.com/" />
+  <meta property="og:image" content="https://your-domain.com/assets/dev-headshot.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dev Gothi — VLSI Engineering Student | Portfolio" />
+  <meta
+    name="twitter:description"
+    content="Electronics &amp; VLSI Engineering student at SVNIT Surat. RTL design, Verilog, SystemVerilog, FPGA projects, Python, C, and data analysis."
+  />
+  <meta name="twitter:image" content="https://your-domain.com/assets/dev-headshot.jpg" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Dev Gothi",
+      "url": "https://your-domain.com/",
+      "image": "https://your-domain.com/assets/dev-headshot.jpg",
+      "email": "mailto:dev030807@gmail.com",
+      "jobTitle": "VLSI Engineering Student",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Sardar Vallabhbhai National Institute of Technology (SVNIT), Surat"
+      },
+      "sameAs": [
+        "https://github.com/dev-gothi",
+        "https://www.linkedin.com/in/dev-gothi"
+      ],
+      "knowsAbout": [
+        "Verilog",
+        "SystemVerilog",
+        "FPGA",
+        "Xilinx Vivado",
+        "LTspice",
+        "Arduino",
+        "Python",
+        "C",
+        "SQL",
+        "Data Analysis"
+      ]
+    }
+  </script>
+  <!-- Google Fonts: Inter, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="intro-active">
+  <!-- =========================================================
+       0. INTRO LOGO SPLASH OVERLAY (Plays before website loads)
+       ========================================================= -->
+  <div class="intro-overlay" id="introOverlay" role="dialog" aria-label="Intro logo animation">
+    <div class="intro-stage" id="introStage">
+      <video
+        id="introVideo"
+        class="intro-video"
+        src="assets/intro-logo.mp4"
+        autoplay
+        muted
+        playsinline
+        webkit-playsinline
+        preload="auto"
+      ></video>
+      <!-- Soft vignette masks hide cropped edges & bottom Gemini watermark -->
+      <div class="intro-mask-bottom" aria-hidden="true"></div>
+      <div class="intro-mask-edges" aria-hidden="true"></div>
+    </div>
+
+    <button type="button" class="intro-skip mono" id="introSkipBtn" aria-label="Skip intro video">
+      SKIP_INTRO &rsaquo;
+    </button>
+  </div>
+
+  <!-- Ambient Background Glows, Die Grid & Live PCB Trace Canvas -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="glow glow-top-left"></div>
+    <div class="glow glow-top-right"></div>
+    <div class="glow glow-mid"></div>
+    <div class="glow glow-bottom"></div>
+    <div class="grid-overlay"></div>
+    <canvas id="pcbCanvas" class="pcb-canvas"></canvas>
+  </div>
+
+  <!-- =========================================================
+       1. NAVIGATION
+       ========================================================= -->
+  <header class="site-header" id="top">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="Dev Gothi Home">
+        <img
+          src="assets/dg-logo.png?v=3"
+          alt="DG VLSI Logo"
+          class="brand-logo-img"
+        />
+      </a>
+
+      <nav class="nav-pill" id="navMenu" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#certifications" class="nav-link">Certifications</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">I/O Link</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-outline-glow btn-nav">
+          Signal Link
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. HERO SECTION
+         ========================================================= -->
+    <section class="hero-section" id="home">
+      <div class="container">
+        <div class="hero-frame glass-panel">
+          <div class="hero-grid">
+            <!-- Left Content -->
+            <div class="hero-content">
+              <div class="pill-badge mono">
+                <span class="pulse-dot"></span>
+                <span>CLK_SYNC: ACTIVE &bull; OPEN FOR VLSI ROLES</span>
+              </div>
+
+              <h1 class="hero-title">
+                Hi, I'm
+                <span class="hero-name">
+                  <span id="typedName">Dev Gothi</span><span class="cursor" id="nameCursor" aria-hidden="true">|</span>
+                </span>
+              </h1>
+
+              <p class="hero-role" aria-live="polite">
+                <span id="typedRole">VLSI Engineering Student</span><span class="cursor role-cursor is-hidden-cursor" id="roleCursor" aria-hidden="true">|</span>
+              </p>
+
+              <p class="hero-description">
+                Turning digital logic into working silicon &mdash; building my RTL design skills
+                alongside Python, C, and data analysis, and excited to take on real FPGA and
+                verification projects next.
+              </p>
+
+              <div class="hero-buttons">
+                <a href="#projects" class="btn btn-cyan">
+                  View Projects
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+                <a href="assets/Dev_Gothi_Resume.pdf" class="btn btn-glass" id="downloadCvBtn" download="Dev_Gothi_Resume.pdf">
+                  Download Resume
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Center Headshot -->
+            <div class="hero-visual-center">
+              <div class="portrait-wrap">
+                <img
+                  src="assets/dev-headshot.jpg?v=2"
+                  alt="Dev Gothi — VLSI Engineering Student"
+                  class="hero-portrait"
+                />
+                <div class="portrait-glow" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <!-- Right Stats & Socials -->
+            <div class="hero-visual-right">
+              <div class="stats-card stats-card-3 glass-subpanel">
+                <div class="stat-item">
+                  <span class="uploaded-icon-tile uploaded-tile-cyan" aria-hidden="true">
+                    <img src="assets/stat-learning.png" alt="" />
+                  </span>
+                  <div>
+                    <strong class="stat-value">1+</strong>
+                    <span class="stat-label">Year of Learning</span>
+                  </div>
+                </div>
+                <div class="stat-item">
+                  <span class="uploaded-icon-tile uploaded-tile-violet" aria-hidden="true">
+                    <img src="assets/stat-projects.png" alt="" />
+                  </span>
+                  <div>
+                    <strong class="stat-value">3+</strong>
+                    <span class="stat-label">Projects Completed</span>
+                  </div>
+                </div>
+                <div class="stat-item">
+                  <span class="uploaded-icon-tile uploaded-tile-gold icon-cert-shimmer" aria-hidden="true">
+                    <img src="assets/stat-certs.png" alt="" />
+                  </span>
+                  <div>
+                    <strong class="stat-value">10+</strong>
+                    <span class="stat-label">Certificates</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="social-row" aria-label="External Ports">
+                <a href="https://github.com/dev-gothi" target="_blank" rel="noopener" class="social-btn social-github" aria-label="GitHub">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.56 2.35 1.11 2.92.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0112 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.22 10.22 0 0022 12.23C22 6.58 17.52 2 12 2z" />
+                  </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/dev-gothi" target="_blank" rel="noopener" class="social-btn social-linkedin" aria-label="LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14zm-9.5 14v-7H7v7h2.5zM8.25 8.8a1.45 1.45 0 100-2.9 1.45 1.45 0 000 2.9zM17.5 17v-3.8c0-2.03-1.08-2.98-2.53-2.98-1.17 0-1.69.65-1.98 1.11V10H10.5c.03.68 0 7 0 7H13v-3.91c0-.21.02-.42.08-.57.17-.42.55-.85 1.19-.85.84 0 1.18.64 1.18 1.58V17h2.05z" />
+                  </svg>
+                </a>
+                <a href="mailto:dev030807@gmail.com" class="social-btn social-mail" aria-label="Email Dev Gothi">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M2 6a2 2 0 012-2h16a2 2 0 012 2v.4l-10 6.25L2 6.4V6zm0 2.76V18a2 2 0 002 2h16a2 2 0 002-2V8.76l-9.47 5.92a1 1 0 01-1.06 0L2 8.76z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. ABOUT SECTION
+         ========================================================= -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-shell glass-panel reveal">
+          <div class="section-header">
+            <div>
+              <span class="section-badge mono">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="6" y="6" width="12" height="12" rx="2" />
+                  <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+                </svg>
+                CORE_ARCHITECTURE
+              </span>
+              <h2 class="section-title">About Me</h2>
+            </div>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-bio glass-subpanel">
+              <h3 class="about-heading">
+                Engineering reliable digital silicon with <span>precision &amp; curiosity.</span>
+              </h3>
+              <p class="card-text">
+                My interest in VLSI took shape right after I joined the Electronics &amp; VLSI
+                Engineering program at <strong>SVNIT Surat</strong>. As I began exploring the field
+                in more depth, my first-semester course in <strong>Semiconductor Physics and Devices</strong>
+                became a turning point &mdash; understanding how semiconductor devices actually work
+                sparked a real curiosity in me, and that curiosity has only grown since.
+              </p>
+              <p class="card-text">
+                I'm now building on that foundation with <strong>Verilog HDL</strong> and actively
+                mastering <strong>SystemVerilog</strong>, while also strengthening my programming
+                fundamentals through <strong>Python</strong> and <strong>C</strong>, and working with
+                <strong>SQL</strong>, <strong>Pandas</strong>, and <strong>NumPy</strong> for data
+                analysis. Alongside this, I'm exploring <strong>Machine Learning</strong> to build a
+                more analytical, data-driven approach to problem-solving.
+              </p>
+
+              <div class="info-grid">
+                <div class="info-item">
+                  <span class="info-label mono">LOC_NODE</span>
+                  <span class="info-value">Surat, India</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label mono">DOMAIN_SPEC</span>
+                  <span class="info-value">Electronics &amp; VLSI (2nd Year)</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label mono">TX_EMAIL</span>
+                  <span class="info-value">dev030807@gmail.com</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label mono">PORT_STATUS</span>
+                  <span class="info-value status-open mono">READY // Open to Learn</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-pillars">
+              <div class="pillar-card glass-subpanel">
+                <span class="uploaded-icon-tile uploaded-tile-lg uploaded-tile-cyan" aria-hidden="true">
+                  <img src="assets/about-rtl.png" alt="" />
+                </span>
+                <div>
+                  <h4 class="card-title">RTL Design &amp; FPGA</h4>
+                  <p class="card-text">
+                    Synthesizable Verilog/SystemVerilog modules, FSM controllers, and real-time FPGA bring-up.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pillar-card glass-subpanel">
+                <span class="uploaded-icon-tile uploaded-tile-lg uploaded-tile-light-emerald" aria-hidden="true">
+                  <img src="assets/about-verify.png?v=3" alt="" />
+                </span>
+                <div>
+                  <h4 class="card-title">Design Verification</h4>
+                  <p class="card-text">
+                    Testbenches, waveform debugging, assertion-based verification, and functional coverage basics.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pillar-card glass-subpanel">
+                <span class="uploaded-icon-tile uploaded-tile-lg uploaded-tile-light-blue" aria-hidden="true">
+                  <img src="assets/about-prog.png?v=3" alt="" />
+                </span>
+                <div>
+                  <h4 class="card-title">Programming &amp; Data Analysis</h4>
+                  <p class="card-text">
+                    Proficient in Python and C, with hands-on experience in SQL querying and data
+                    analysis using Pandas and NumPy, plus exploratory work in Machine Learning.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. EDUCATION SECTION (Interactive Glowing Expandable Cards)
+         ========================================================= -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-shell glass-panel reveal">
+          <div class="section-header">
+            <div>
+              <span class="section-badge mono">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z" />
+                  <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" />
+                </svg>
+                ACADEMIC_PIPELINE
+              </span>
+              <h2 class="section-title">Education</h2>
+            </div>
+            <a href="assets/Dev_Gothi_Resume.pdf" class="section-link mono" download="Dev_Gothi_Resume.pdf">
+              DOWNLOAD_RESUME
+              <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17L17 7M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Prompt tag shown when user scrolls down to Education -->
+          <div class="edu-prompt-bar">
+            <span class="edu-prompt-tag mono">
+              <span class="edu-prompt-dot" aria-hidden="true"></span>
+              Click the card below to see more details &darr;
+            </span>
+          </div>
+
+          <div class="timeline edu-grid" id="educationList">
+            <!-- Education Item 1 (SVNIT — Cyan) -->
+            <article
+              class="timeline-item edu-card glass-subpanel"
+              data-accent="cyan"
+              tabindex="0"
+              role="button"
+              aria-expanded="false"
+            >
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="edu-summary">
+                <div class="edu-badge-icon edu-logo-badge" aria-hidden="true">
+                  <img src="assets/svnit-logo.png" alt="SVNIT Surat Logo" />
+                </div>
+                <div class="edu-main-info">
+                  <div class="timeline-top">
+                    <div>
+                      <h3 class="card-title">B.Tech in Electronics and VLSI Engineering</h3>
+                      <p class="timeline-org">Sardar Vallabhbhai National Institute of Technology (SVNIT), Surat</p>
+                    </div>
+                    <span class="date-pill mono">2025 – 2029</span>
+                  </div>
+                  <div class="edu-compact-meta">
+                    <div class="tag-row">
+                      <span class="tag tag-accent mono">Currently in 2nd Year</span>
+                      <span class="tag tag-accent mono">CGPA: 9.26 / 10</span>
+                    </div>
+                    <span class="edu-toggle-cue mono">
+                      <span class="cue-text">Click to see more details</span>
+                      <span class="cue-arrow" aria-hidden="true">&#9662;</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Split info revealed on click -->
+              <div class="edu-details" hidden>
+                <div class="edu-details-inner">
+                  <p class="card-text">
+                    Currently in my <strong>Second Year</strong> of B.Tech in Electronics and VLSI Engineering at
+                    SVNIT Surat, building strong fundamentals across analog &amp; digital circuits and semiconductor
+                    devices. Proficient in <strong>Verilog HDL</strong> and actively mastering
+                    <strong>SystemVerilog</strong> for RTL design and verification, alongside hands-on FPGA
+                    prototyping and active involvement in <strong>Drishti Club</strong>.
+                  </p>
+                  <ul class="edu-highlights">
+                    <li>Hands-on experience with Verilog HDL and currently mastering SystemVerilog for design &amp; verification.</li>
+                    <li>Participated in the <strong>FPGA Workshop</strong> exploring hardware implementation and debugging.</li>
+                    <li>Active member of <strong>Drishti Club</strong>, contributing to technical activities and collaborative builds.</li>
+                  </ul>
+                  <div class="tag-row">
+                    <span class="tag">Analog Circuits</span>
+                    <span class="tag">Digital Logic Design</span>
+                    <span class="tag">Digital Signal Processing</span>
+                    <span class="tag">Microprocessors</span>
+                    <span class="tag">Semiconductor Physics &amp; Devices</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. SKILLS SECTION
+         ========================================================= -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-shell glass-panel reveal">
+          <div class="section-header">
+            <div>
+              <span class="section-badge mono">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                  <path d="M9 9h6v6H9z" />
+                </svg>
+                HARDWARE_STACK
+              </span>
+              <h2 class="section-title">Skills &amp; EDA Tools</h2>
+            </div>
+
+            <div class="filter-group" id="skillFilters" role="tablist" aria-label="Filter skills">
+              <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+              <button class="filter-btn" data-filter="hdl" role="tab" aria-selected="false">HDL &amp; EDA</button>
+              <button class="filter-btn" data-filter="embedded" role="tab" aria-selected="false">Embedded</button>
+              <button class="filter-btn" data-filter="prog" role="tab" aria-selected="false">Prog &amp; SQL</button>
+            </div>
+          </div>
+
+          <div class="skills-grid" id="skillsGrid">
+            <!-- 1. Verilog -->
+            <article
+              class="skill-card glass-subpanel"
+              data-category="hdl"
+              data-accent="cyan"
+              data-name="Verilog"
+              data-lang="verilog"
+              data-syntax="always @(posedge clk or posedge rst)&#10;  if (rst) q &lt;= 1'b0; else q &lt;= d;"
+              data-keys="Non-blocking <=, FSM Design, Testbenches"
+              data-note="Used for modeling combinational &amp; sequential RTL blocks like the 4-floor elevator controller FSM."
+              tabindex="0"
+              role="button"
+              aria-expanded="false"
+            >
+              <div class="skill-card-top">
+                <div class="skill-icon skill-icon-cover skill-icon-dark-cyan" aria-hidden="true">
+                  <img src="assets/skill-verilog.jpg" alt="Verilog" class="skill-icon-img" />
+                </div>
+                <span class="skill-hint mono">syntax &rsaquo;</span>
+              </div>
+              <h3 class="skill-name">Verilog</h3>
+              <div class="skill-meta">
+                <span>Intermediate</span>
+                <span class="mono">82%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="82%"></div>
+              </div>
+            </article>
+
+            <!-- 2. SystemVerilog -->
+            <article
+              class="skill-card glass-subpanel"
+              data-category="hdl"
+              data-accent="blue"
+              data-name="SystemVerilog"
+              data-lang="systemverilog"
+              data-syntax="always_ff @(posedge clk) q &lt;= d;&#10;assert property (@(posedge clk) req |-&gt; ##1 ack);"
+              data-keys="logic &amp; always_ff, Interfaces, SVA Assertions"
+              data-note="Currently mastering SystemVerilog for cleaner RTL coding, structured testbenches, and verification."
+              tabindex="0"
+              role="button"
+              aria-expanded="false"
+            >
+              <div class="skill-card-top">
+                <div class="skill-icon skill-icon-dark-blue" aria-hidden="true">
+                  <img src="assets/skill-sv.png" alt="SystemVerilog" class="skill-icon-img" />
+                </div>
+                <span class="skill-hint mono">syntax &rsaquo;</span>
+              </div>
+              <h3 class="skill-name">SystemVerilog</h3>
+              <div class="skill-meta">
+                <span>Learning</span>
+                <span class="mono">60%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="60%"></div>
+              </div>
+            </article>
+
+            <!-- 3. Xilinx Vivado -->
+            <article
+              class="skill-card glass-subpanel"
+              data-category="hdl"
+              data-accent="purple"
+              data-name="Xilinx Vivado"
+              data-lang="xdc / tcl"
+              data-syntax="create_clock -period 10.0 -name sys_clk [get_ports clk]&#10;set_property PACKAGE_PIN W5 [get_ports clk]"
+              data-keys="RTL Synthesis, XDC Constraints, FPGA Implementation"
+              data-note="Used for RTL simulation, synthesis, pin constraints, and FPGA workflow practice."
+              tabindex="0"
+              role="button"
+              aria-expanded="false"
+            >
+              <div class="skill-card-top">
+                <div class="skill-icon skill-icon-dark-vivado" aria-hidden="true">
+                  <img src="assets/skill-vivado.png" alt="Xilinx Vivado" class="skill-icon-img" />
+                </div>
+                <span class="skill-hint mono">syntax &rsaquo;</span>
+              </div>
+              <h3 class="skill-name">Xilinx Vivado</h3>
+              <div class="skill-meta">
+                <span>Intermediate</span>
+                <span class="mono">74%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="74%"></div>
+              </div>
+            </article>
+
+            <!-- 4. LTspice -->
+            <article
+              class="skill-card glass-subpanel"
+              data-category="hdl"
+              data-accent="amber"
+              data-name="LTspice"
+              data-lang="spice"
+              data-syntax=".tran 10p 20n&#10;.meas tran tpd TRIG v(in) VAL=0.9 RISE=1 TARG v(out) VAL=0.9 FALL=1"
+              data-keys="Transient Analysis, DC / AC Sweep, Delay &amp; Gain Plots"
+              data-note="Analog &amp; transistor circuit simulation for analyzing waveforms, delays, and circuit behavior."
+              tabindex="0"
+              role="button"
+              aria-expanded="false"
+            >
+              <div class="skill-card-top">
+                <div class="skill-icon skill-icon-dark-amber" aria-hidden="true">
+                  <img src="assets/skill-ltspice.png" alt="LTspice" class="skill-icon-img" />
+                </div>
+                <span class="skill-hint mono">syntax &rsaquo;</span>
+              </div>
+              <h3 class="skill-name">LTspice</h3>
+              <div class="skill-meta">
+                <span>Intermediate</span>
+                <span class="mono">76%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="76%"></div>
+              </div>
+            </article>
+
+            <!-- 5. Arduino IDE -->
+            <article
+              class="skill-card glass-subpanel"
+              data-category="embedded"
+              data-accent="teal"
+              data-name="Arduino IDE"
+              data-lang="embedded c++"
+              data-syntax="pinMode(LED_BUILTIN, OUTPUT);&#10;digitalWrite(LED_BUILTIN, HIGH);"
+              data-keys="GPIO &amp; PWM, Sensor Interfacing, Serial Monitor"
+              data-note="Quick embedded prototyping with microcontrollers, sensors, and hardware I/O debugging."
+              tabindex="0"
+              role="button"
+              aria-expanded="false"
+            >
+              <div class="skill-card-top">
+                <div class="skill-icon skill-icon-cover skill-icon-dark-arduino" aria-hidden="true">
+                  <img src="assets/skill-arduino.jpg" alt="Arduino IDE" class="skill-icon-img" />
+                </div>
+                <span class="skill-hint mono">syntax &rsaquo;</span>
+              </div>
+              <h3 class="skill-name">Arduino IDE</h3>
+              <div class="skill-meta">
+                <span>Intermediate</span>
+                <span class="mono">76%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="76%"></div>
+              </div>
+            </article>
+
+            <!-- 6. Python -->
+            <article
+              class="skill-card glass-subpanel"
+              data-category="prog"
+              data-accent="yellow"
+              data-name="Python"
+              data-lang="python"
+              data-syntax="top = sorted(records, key=lambda r: r.score, reverse=True)[:5]&#10;def avg(vals): return sum(vals) / len(vals)"
+              data-keys="OOP &amp; Classes, Data Processing, JSON &amp; Automation"
+              data-note="Primary language for data analysis, automation, OOP projects, and machine learning exploration."
+              tabindex="0"
+              role="button"
+              aria-expanded="false"
+            >
+              <div class="skill-card-top">
+                <div class="skill-icon skill-icon-dark-yellow" aria-hidden="true">
+                  <img src="assets/skill-python.webp" alt="Python" class="skill-icon-img" />
+                </div>
+                <span class="skill-hint mono">syntax &rsaquo;</span>
+              </div>
+              <h3 class="skill-name">Python</h3>
+              <div class="skill-meta">
+                <span>Advanced</span>
+                <span class="mono">86%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="86%"></div>
+              </div>
+            </article>
+
+            <!-- 7. C -->
+            <article
+              class="skill-card glass-subpanel"
+              data-category="prog"
+              data-accent="rose"
+              data-name="C Programming"
+              data-lang="c"
+              data-syntax="uint8_t mask = (1U &lt;&lt; 3);&#10;PORTB |= mask;   /* Set bit 3 high */"
+              data-keys="Pointers &amp; Memory, Bitwise Ops, Logic Building"
+              data-note="Strong foundation in structured programming, bitwise logic, pointers, and embedded C."
+              tabindex="0"
+              role="button"
+              aria-expanded="false"
+            >
+              <div class="skill-card-top">
+                <div class="skill-icon skill-icon-dark-c" aria-hidden="true">
+                  <img src="assets/skill-c.webp" alt="C Programming" class="skill-icon-img" />
+                </div>
+                <span class="skill-hint mono">syntax &rsaquo;</span>
+              </div>
+              <h3 class="skill-name">C</h3>
+              <div class="skill-meta">
+                <span>Intermediate</span>
+                <span class="mono">82%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="82%"></div>
+              </div>
+            </article>
+
+            <!-- 8. SQL -->
+            <article
+              class="skill-card glass-subpanel"
+              data-category="prog"
+              data-accent="emerald"
+              data-name="SQL"
+              data-lang="sql"
+              data-syntax="SELECT dept, AVG(score) AS avg_score&#10;FROM students GROUP BY dept HAVING avg_score &gt;= 75;"
+              data-keys="SELECT &amp; JOINs, GROUP BY / Aggs, MySQL Queries"
+              data-note="Querying, filtering, and aggregating structured relational datasets using MySQL."
+              tabindex="0"
+              role="button"
+              aria-expanded="false"
+            >
+              <div class="skill-card-top">
+                <div class="skill-icon skill-icon-sql" aria-hidden="true">
+                  <img src="assets/skill-sql.png" alt="SQL" class="skill-icon-img" />
+                </div>
+                <span class="skill-hint mono">syntax &rsaquo;</span>
+              </div>
+              <h3 class="skill-name">SQL</h3>
+              <div class="skill-meta">
+                <span>Intermediate</span>
+                <span class="mono">78%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="78%"></div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Interactive Skill Syntax & Key Notes Terminal Drawer -->
+          <div class="skill-inspector" id="skillInspector" hidden aria-live="polite">
+            <div class="inspector-head mono">
+              <div class="inspector-title-row">
+                <span class="inspector-dot"></span>
+                <strong id="inspectorName">Skill Name</strong>
+                <span class="inspector-lang" id="inspectorLang">syntax</span>
+              </div>
+              <button type="button" class="inspector-close" id="inspectorClose" aria-label="Close syntax panel">
+                &times;
+              </button>
+            </div>
+            <pre class="inspector-code mono"><code id="inspectorSyntax"></code></pre>
+            <p class="inspector-note" id="inspectorNote"></p>
+            <div class="inspector-keys" id="inspectorKeys"></div>
+          </div>
+          <p class="skills-tip mono" id="skillsTip">
+            // Click any skill card above to inspect basic syntax &amp; key concepts
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. CERTIFICATIONS & ACHIEVEMENTS (DECRYPTING MARQUEE)
+         ========================================================= -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <div class="section-shell glass-panel certs-shell reveal">
+          <div class="section-header certs-header">
+            <div class="certs-title-block">
+              <span class="section-badge mono">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="8" r="5" />
+                  <path d="M8.5 12.5L7 22l5-3 5 3-1.5-9.5" />
+                </svg>
+                CREDENTIALS
+              </span>
+              <h2 class="section-title">
+                Certifications &amp; <span class="text-cyan">Achievements</span>
+              </h2>
+              <p class="certs-subtitle mono">
+                // Validated skills through industry-recognized certifications &amp; hardware honors
+              </p>
+            </div>
+
+            <div class="filter-group" id="certFilters" role="tablist" aria-label="Filter credentials">
+              <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+              <button class="filter-btn" data-filter="certification" role="tab" aria-selected="false">Certifications</button>
+              <button class="filter-btn" data-filter="achievement" role="tab" aria-selected="false">Achievements</button>
+            </div>
+          </div>
+
+          <!-- Horizontal Continuous Auto-Scrolling Marquee -->
+          <div class="marquee-viewport" id="certMarquee" aria-label="Scrolling certificates carousel">
+            <div class="marquee-fade marquee-fade-left" aria-hidden="true"></div>
+            <div class="marquee-fade marquee-fade-right" aria-hidden="true"></div>
+
+            <div class="marquee-track" id="certTrack">
+              <!-- Card 1: HackerRank SQL Intermediate (PDF) -->
+              <article
+                class="crypto-card is-decrypting"
+                data-category="certification"
+                data-kind="CERTIFICATION"
+                data-title="SQL (Intermediate)"
+                data-issuer="HackerRank"
+                data-date="11 Nov, 2026"
+                data-id="24E0B4F09E51"
+                data-checksum="0x24E0...9E51"
+                data-tags="SQL, Joins, Subqueries"
+                data-summary="Passed the HackerRank SQL (Intermediate) skill verification assessment covering complex joins, unions, and subqueries."
+                data-link="assets/cert-hackerrank-sql.pdf"
+              >
+                <div class="crypto-corner tl" aria-hidden="true"></div>
+                <div class="crypto-corner tr" aria-hidden="true"></div>
+                <div class="crypto-corner bl" aria-hidden="true"></div>
+                <div class="crypto-corner br" aria-hidden="true"></div>
+
+                <div class="crypto-top mono">
+                  <span class="crypto-status-text" data-decrypt="DECRYPTING_CREDENTIAL..." data-verified="CREDENTIAL_VERIFIED">DECRYPTING_CREDENTIAL...</span>
+                  <span class="crypto-badge">DECRYPTING</span>
+                </div>
+
+                <div class="crypto-preview">
+                  <img src="assets/cert-hackerrank-sql-thumb.jpg" alt="HackerRank SQL Intermediate Certificate" class="cert-real-img" loading="lazy" />
+                  <div class="scan-laser" aria-hidden="true"></div>
+                  <div class="scan-grid" aria-hidden="true"></div>
+                </div>
+
+                <h3 class="crypto-title" data-text="SQL (Intermediate)">SQL (Intermediate)</h3>
+                <p class="crypto-issuer mono" data-text="&gt; HackerRank">&gt; HackerRank</p>
+
+                <div class="crypto-tags">
+                  <span>SQL</span>
+                  <span>Joins</span>
+                  <span>Subqueries</span>
+                </div>
+
+                <div class="crypto-footer mono">
+                  <span class="crypto-id">ID: <strong>24E0B4F09E51</strong></span>
+                  <button type="button" class="crypto-open">&gt; OPEN_INFO</button>
+                </div>
+              </article>
+
+              <!-- Card 2: National AI/ML Hackathon YUVAAN (Achievement) -->
+              <article
+                class="crypto-card is-decrypting"
+                data-category="achievement"
+                data-kind="ACHIEVEMENT"
+                data-title="National AI/ML Hackathon (YUVAAN)"
+                data-issuer="IIT Hyderabad / Unstop"
+                data-date="2026"
+                data-id="IITH-YUVAAN-26"
+                data-checksum="0x117H...2026"
+                data-tags="AI/ML, Hackathon, IIT Hyderabad"
+                data-summary="Participated as Team Gravitas IITH from SVNIT Surat in the National AI/ML Hackathon by Vivriti Capital of YUVAAN, organised by IIT Hyderabad."
+                data-link="assets/cert-iith-hackathon.jpg"
+              >
+                <div class="crypto-corner tl" aria-hidden="true"></div>
+                <div class="crypto-corner tr" aria-hidden="true"></div>
+                <div class="crypto-corner bl" aria-hidden="true"></div>
+                <div class="crypto-corner br" aria-hidden="true"></div>
+
+                <div class="crypto-top mono">
+                  <span class="crypto-status-text" data-decrypt="DECRYPTING_CREDENTIAL..." data-verified="CREDENTIAL_VERIFIED">DECRYPTING_CREDENTIAL...</span>
+                  <span class="crypto-badge">DECRYPTING</span>
+                </div>
+
+                <div class="crypto-preview">
+                  <img src="assets/cert-iith-hackathon.jpg" alt="National AI/ML Hackathon YUVAAN Certificate" class="cert-real-img" loading="lazy" />
+                  <div class="scan-laser" aria-hidden="true"></div>
+                  <div class="scan-grid" aria-hidden="true"></div>
+                </div>
+
+                <h3 class="crypto-title" data-text="National AI/ML Hackathon (YUVAAN)">National AI/ML Hackathon (YUVAAN)</h3>
+                <p class="crypto-issuer mono" data-text="&gt; IIT Hyderabad / Unstop">&gt; IIT Hyderabad / Unstop</p>
+
+                <div class="crypto-tags">
+                  <span>AI/ML</span>
+                  <span>Hackathon</span>
+                  <span>IITH</span>
+                </div>
+
+                <div class="crypto-footer mono">
+                  <span class="crypto-id">ID: <strong>IITH-YUVAAN-26</strong></span>
+                  <button type="button" class="crypto-open">&gt; OPEN_INFO</button>
+                </div>
+              </article>
+
+              <!-- Card 2b: Catalyst Hackathon Top 150 (Achievement) -->
+              <article
+                class="crypto-card is-decrypting"
+                data-category="achievement"
+                data-kind="ACHIEVEMENT"
+                data-title="Catalyst Hackathon — Top 150"
+                data-issuer="Makers Need More (MnM)"
+                data-date="15 November 2026"
+                data-id="MNM-CATALYST-26"
+                data-checksum="0xC47A...0150"
+                data-tags="Top 150, Hackathon, Build with AI"
+                data-summary="Secured Top 150 rank in Catalyst, the flagship online hackathon of Makers Need More (MnM) held on 15 November 2026."
+                data-link="assets/cert-catalyst.jpg"
+              >
+                <div class="crypto-corner tl" aria-hidden="true"></div>
+                <div class="crypto-corner tr" aria-hidden="true"></div>
+                <div class="crypto-corner bl" aria-hidden="true"></div>
+                <div class="crypto-corner br" aria-hidden="true"></div>
+
+                <div class="crypto-top mono">
+                  <span class="crypto-status-text" data-decrypt="DECRYPTING_CREDENTIAL..." data-verified="CREDENTIAL_VERIFIED">DECRYPTING_CREDENTIAL...</span>
+                  <span class="crypto-badge">DECRYPTING</span>
+                </div>
+
+                <div class="crypto-preview">
+                  <img src="assets/cert-catalyst.jpg" alt="Catalyst Hackathon Top 150 Achievement Certificate" class="cert-real-img" loading="lazy" />
+                  <div class="scan-laser" aria-hidden="true"></div>
+                  <div class="scan-grid" aria-hidden="true"></div>
+                </div>
+
+                <h3 class="crypto-title" data-text="Catalyst Hackathon — Top 150">Catalyst Hackathon — Top 150</h3>
+                <p class="crypto-issuer mono" data-text="&gt; Makers Need More (MnM)">&gt; Makers Need More (MnM)</p>
+
+                <div class="crypto-tags">
+                  <span>Top 150</span>
+                  <span>Hackathon</span>
+                  <span>MnM</span>
+                </div>
+
+                <div class="crypto-footer mono">
+                  <span class="crypto-id">ID: <strong>MNM-CATALYST-26</strong></span>
+                  <button type="button" class="crypto-open">&gt; OPEN_INFO</button>
+                </div>
+              </article>
+
+              <!-- Card 3: Sololearn SQL Intermediate -->
+              <article
+                class="crypto-card is-decrypting"
+                data-category="certification"
+                data-kind="CERTIFICATION"
+                data-title="SQL Intermediate"
+                data-issuer="Sololearn"
+                data-date="24 October, 2026"
+                data-id="CC-VT3V5FNH"
+                data-checksum="0xCC3V...5FNH"
+                data-tags="SQL, Databases, Queries"
+                data-summary="Completed the SQL Intermediate course demonstrating theoretical and practical understanding of relational queries and data manipulation."
+                data-link="assets/cert-sololearn-sql.jpg"
+              >
+                <div class="crypto-corner tl" aria-hidden="true"></div>
+                <div class="crypto-corner tr" aria-hidden="true"></div>
+                <div class="crypto-corner bl" aria-hidden="true"></div>
+                <div class="crypto-corner br" aria-hidden="true"></div>
+
+                <div class="crypto-top mono">
+                  <span class="crypto-status-text" data-decrypt="DECRYPTING_CREDENTIAL..." data-verified="CREDENTIAL_VERIFIED">DECRYPTING_CREDENTIAL...</span>
+                  <span class="crypto-badge">DECRYPTING</span>
+                </div>
+
+                <div class="crypto-preview">
+                  <img src="assets/cert-sololearn-sql.jpg" alt="Sololearn SQL Intermediate Certificate" class="cert-real-img" loading="lazy" />
+                  <div class="scan-laser" aria-hidden="true"></div>
+                  <div class="scan-grid" aria-hidden="true"></div>
+                </div>
+
+                <h3 class="crypto-title" data-text="SQL Intermediate">SQL Intermediate</h3>
+                <p class="crypto-issuer mono" data-text="&gt; Sololearn">&gt; Sololearn</p>
+
+                <div class="crypto-tags">
+                  <span>SQL</span>
+                  <span>Databases</span>
+                  <span>Queries</span>
+                </div>
+
+                <div class="crypto-footer mono">
+                  <span class="crypto-id">ID: <strong>CC-VT3V5FNH</strong></span>
+                  <button type="button" class="crypto-open">&gt; OPEN_INFO</button>
+                </div>
+              </article>
+
+              <!-- Card 4: Kaggle Pandas -->
+              <article
+                class="crypto-card is-decrypting"
+                data-category="certification"
+                data-kind="CERTIFICATION"
+                data-title="Pandas"
+                data-issuer="Kaggle"
+                data-date="August 30, 2026"
+                data-id="KAGGLE-PANDAS"
+                data-checksum="0x9A8B...PD26"
+                data-tags="Pandas, Python, Data Analysis"
+                data-summary="Completed Kaggle's hands-on Pandas course covering DataFrames, indexing, grouping, missing data, and data transformation workflows."
+                data-link="assets/cert-kaggle-pandas.jpg"
+              >
+                <div class="crypto-corner tl" aria-hidden="true"></div>
+                <div class="crypto-corner tr" aria-hidden="true"></div>
+                <div class="crypto-corner bl" aria-hidden="true"></div>
+                <div class="crypto-corner br" aria-hidden="true"></div>
+
+                <div class="crypto-top mono">
+                  <span class="crypto-status-text" data-decrypt="DECRYPTING_CREDENTIAL..." data-verified="CREDENTIAL_VERIFIED">DECRYPTING_CREDENTIAL...</span>
+                  <span class="crypto-badge">DECRYPTING</span>
+                </div>
+
+                <div class="crypto-preview">
+                  <img src="assets/cert-kaggle-pandas.jpg" alt="Kaggle Pandas Certificate" class="cert-real-img" loading="lazy" />
+                  <div class="scan-laser" aria-hidden="true"></div>
+                  <div class="scan-grid" aria-hidden="true"></div>
+                </div>
+
+                <h3 class="crypto-title" data-text="Pandas">Pandas</h3>
+                <p class="crypto-issuer mono" data-text="&gt; Kaggle">&gt; Kaggle</p>
+
+                <div class="crypto-tags">
+                  <span>Pandas</span>
+                  <span>Python</span>
+                  <span>Analytics</span>
+                </div>
+
+                <div class="crypto-footer mono">
+                  <span class="crypto-id">ID: <strong>KAGGLE-PANDAS</strong></span>
+                  <button type="button" class="crypto-open">&gt; OPEN_INFO</button>
+                </div>
+              </article>
+
+              <!-- Card 5: Scaler Topics Python Course -->
+              <article
+                class="crypto-card is-decrypting"
+                data-category="certification"
+                data-kind="CERTIFICATION"
+                data-title="Python Course for Beginners"
+                data-issuer="Scaler Topics"
+                data-date="29 August 2026"
+                data-id="SCALER-PY-2026"
+                data-checksum="0x5C4L...2926"
+                data-tags="Python, 16 Modules, 10 Challenges"
+                data-summary="Completed Scaler Topics' Python essentials track spanning 121 video tutorials, 16 structured modules, and 10 hands-on coding challenges."
+                data-link="assets/cert-scaler-python.jpg"
+              >
+                <div class="crypto-corner tl" aria-hidden="true"></div>
+                <div class="crypto-corner tr" aria-hidden="true"></div>
+                <div class="crypto-corner bl" aria-hidden="true"></div>
+                <div class="crypto-corner br" aria-hidden="true"></div>
+
+                <div class="crypto-top mono">
+                  <span class="crypto-status-text" data-decrypt="DECRYPTING_CREDENTIAL..." data-verified="CREDENTIAL_VERIFIED">DECRYPTING_CREDENTIAL...</span>
+                  <span class="crypto-badge">DECRYPTING</span>
+                </div>
+
+                <div class="crypto-preview">
+                  <img src="assets/cert-scaler-python.jpg" alt="Scaler Topics Python Certificate" class="cert-real-img" loading="lazy" />
+                  <div class="scan-laser" aria-hidden="true"></div>
+                  <div class="scan-grid" aria-hidden="true"></div>
+                </div>
+
+                <h3 class="crypto-title" data-text="Python Course for Beginners">Python Course for Beginners</h3>
+                <p class="crypto-issuer mono" data-text="&gt; Scaler Topics">&gt; Scaler Topics</p>
+
+                <div class="crypto-tags">
+                  <span>Python</span>
+                  <span>Modules</span>
+                  <span>Verified</span>
+                </div>
+
+                <div class="crypto-footer mono">
+                  <span class="crypto-id">ID: <strong>SCALER-PY-2026</strong></span>
+                  <button type="button" class="crypto-open">&gt; OPEN_INFO</button>
+                </div>
+              </article>
+
+              <!-- Card 6: FLY-Scholar (CMI USA / FFE) -->
+              <article
+                class="crypto-card is-decrypting"
+                data-category="certification"
+                data-kind="CERTIFICATION"
+                data-title="FLY-Scholar (Finding the Leader in You)"
+                data-issuer="Competitiveness Mindset Institute, USA"
+                data-date="August 2026"
+                data-id="405683398"
+                data-checksum="0x4056...3398"
+                data-tags="Leadership, Problem Solving, FFE"
+                data-summary="Completed the FLY-Scholar program via Foundation for Excellence developing conscientiousness, innovativeness, initiative, perseverance, and problem solving."
+                data-link="assets/cert-fly-scholar.jpg"
+              >
+                <div class="crypto-corner tl" aria-hidden="true"></div>
+                <div class="crypto-corner tr" aria-hidden="true"></div>
+                <div class="crypto-corner bl" aria-hidden="true"></div>
+                <div class="crypto-corner br" aria-hidden="true"></div>
+
+                <div class="crypto-top mono">
+                  <span class="crypto-status-text" data-decrypt="DECRYPTING_CREDENTIAL..." data-verified="CREDENTIAL_VERIFIED">DECRYPTING_CREDENTIAL...</span>
+                  <span class="crypto-badge">DECRYPTING</span>
+                </div>
+
+                <div class="crypto-preview">
+                  <img src="assets/cert-fly-scholar.jpg" alt="FLY-Scholar CMI Certificate" class="cert-real-img" loading="lazy" />
+                  <div class="scan-laser" aria-hidden="true"></div>
+                  <div class="scan-grid" aria-hidden="true"></div>
+                </div>
+
+                <h3 class="crypto-title" data-text="FLY-Scholar Leadership">FLY-Scholar Leadership</h3>
+                <p class="crypto-issuer mono" data-text="&gt; CMI USA / FFE">&gt; CMI USA / FFE</p>
+
+                <div class="crypto-tags">
+                  <span>Leadership</span>
+                  <span>CMI USA</span>
+                  <span>FFE</span>
+                </div>
+
+                <div class="crypto-footer mono">
+                  <span class="crypto-id">ID: <strong>405683398</strong></span>
+                  <button type="button" class="crypto-open">&gt; OPEN_INFO</button>
+                </div>
+              </article>
+
+              <!-- Card 7: Python Using AI Workshop -->
+              <article
+                class="crypto-card is-decrypting"
+                data-category="certification"
+                data-kind="CERTIFICATION"
+                data-title="Python Using AI Workshop"
+                data-issuer="AI For Techies"
+                data-date="May 31st, 2026"
+                data-id="AFT-PY-AI-2026"
+                data-checksum="0xA1F7...2026"
+                data-tags="Python, AI, Visualization"
+                data-summary="Completed hands-on workshop building interactive Python visualizations, rapid debugging, and AI-assisted Python workflows."
+                data-link="assets/cert-python-ai.jpg"
+              >
+                <div class="crypto-corner tl" aria-hidden="true"></div>
+                <div class="crypto-corner tr" aria-hidden="true"></div>
+                <div class="crypto-corner bl" aria-hidden="true"></div>
+                <div class="crypto-corner br" aria-hidden="true"></div>
+
+                <div class="crypto-top mono">
+                  <span class="crypto-status-text" data-decrypt="DECRYPTING_CREDENTIAL..." data-verified="CREDENTIAL_VERIFIED">DECRYPTING_CREDENTIAL...</span>
+                  <span class="crypto-badge">DECRYPTING</span>
+                </div>
+
+                <div class="crypto-preview">
+                  <img src="assets/cert-python-ai.jpg" alt="Python Using AI Workshop Certificate" class="cert-real-img" loading="lazy" />
+                  <div class="scan-laser" aria-hidden="true"></div>
+                  <div class="scan-grid" aria-hidden="true"></div>
+                </div>
+
+                <h3 class="crypto-title" data-text="Python Using AI Workshop">Python Using AI Workshop</h3>
+                <p class="crypto-issuer mono" data-text="&gt; AI For Techies">&gt; AI For Techies</p>
+
+                <div class="crypto-tags">
+                  <span>Python</span>
+                  <span>AI Tools</span>
+                  <span>Workshop</span>
+                </div>
+
+                <div class="crypto-footer mono">
+                  <span class="crypto-id">ID: <strong>AFT-PY-AI-2026</strong></span>
+                  <button type="button" class="crypto-open">&gt; OPEN_INFO</button>
+                </div>
+              </article>
+
+              <!-- Card 8: Sololearn Prompt Engineering -->
+              <article
+                class="crypto-card is-decrypting"
+                data-category="certification"
+                data-kind="CERTIFICATION"
+                data-title="Prompt Engineering"
+                data-issuer="Sololearn"
+                data-date="18 May, 2026"
+                data-id="CC-ALXI7UH5"
+                data-checksum="0xALXI...7UH5"
+                data-tags="Prompt Eng, AI, LLMs"
+                data-summary="Completed the Prompt Engineering course demonstrating theoretical and practical understanding of structured prompting techniques."
+                data-link="assets/cert-prompt-eng.jpg"
+              >
+                <div class="crypto-corner tl" aria-hidden="true"></div>
+                <div class="crypto-corner tr" aria-hidden="true"></div>
+                <div class="crypto-corner bl" aria-hidden="true"></div>
+                <div class="crypto-corner br" aria-hidden="true"></div>
+
+                <div class="crypto-top mono">
+                  <span class="crypto-status-text" data-decrypt="DECRYPTING_CREDENTIAL..." data-verified="CREDENTIAL_VERIFIED">DECRYPTING_CREDENTIAL...</span>
+                  <span class="crypto-badge">DECRYPTING</span>
+                </div>
+
+                <div class="crypto-preview">
+                  <img src="assets/cert-prompt-eng.jpg" alt="Sololearn Prompt Engineering Certificate" class="cert-real-img" loading="lazy" />
+                  <div class="scan-laser" aria-hidden="true"></div>
+                  <div class="scan-grid" aria-hidden="true"></div>
+                </div>
+
+                <h3 class="crypto-title" data-text="Prompt Engineering">Prompt Engineering</h3>
+                <p class="crypto-issuer mono" data-text="&gt; Sololearn">&gt; Sololearn</p>
+
+                <div class="crypto-tags">
+                  <span>Prompt Eng</span>
+                  <span>AI</span>
+                  <span>LLMs</span>
+                </div>
+
+                <div class="crypto-footer mono">
+                  <span class="crypto-id">ID: <strong>CC-ALXI7UH5</strong></span>
+                  <button type="button" class="crypto-open">&gt; OPEN_INFO</button>
+                </div>
+              </article>
+
+              <!-- Card 9: Unstop Node JS (PDF) -->
+              <article
+                class="crypto-card is-decrypting"
+                data-category="certification"
+                data-kind="CERTIFICATION"
+                data-title="Node JS"
+                data-issuer="Unstop"
+                data-date="2026"
+                data-id="UNSTOP-NODEJS"
+                data-checksum="0xN0DE...JS26"
+                data-tags="Node.js, JavaScript, Backend"
+                data-summary="Completed the Node JS certification on Unstop covering server-side JavaScript fundamentals and backend runtime concepts."
+                data-link="assets/cert-unstop-nodejs.pdf"
+              >
+                <div class="crypto-corner tl" aria-hidden="true"></div>
+                <div class="crypto-corner tr" aria-hidden="true"></div>
+                <div class="crypto-corner bl" aria-hidden="true"></div>
+                <div class="crypto-corner br" aria-hidden="true"></div>
+
+                <div class="crypto-top mono">
+                  <span class="crypto-status-text" data-decrypt="DECRYPTING_CREDENTIAL..." data-verified="CREDENTIAL_VERIFIED">DECRYPTING_CREDENTIAL...</span>
+                  <span class="crypto-badge">DECRYPTING</span>
+                </div>
+
+                <div class="crypto-preview">
+                  <img src="assets/cert-unstop-nodejs-thumb.png" alt="Unstop Node JS Certificate" class="cert-real-img" loading="lazy" />
+                  <div class="scan-laser" aria-hidden="true"></div>
+                  <div class="scan-grid" aria-hidden="true"></div>
+                </div>
+
+                <h3 class="crypto-title" data-text="Node JS">Node JS</h3>
+                <p class="crypto-issuer mono" data-text="&gt; Unstop">&gt; Unstop</p>
+
+                <div class="crypto-tags">
+                  <span>Node.js</span>
+                  <span>JavaScript</span>
+                  <span>Backend</span>
+                </div>
+
+                <div class="crypto-footer mono">
+                  <span class="crypto-id">ID: <strong>UNSTOP-NODEJS</strong></span>
+                  <button type="button" class="crypto-open">&gt; OPEN_INFO</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <p class="marquee-hint mono">
+            &infin; Auto-scrolling &bull; Grab and drag to navigate &bull; Hover to decrypt &amp; pause &infin;
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. PROJECTS SECTION
+         ========================================================= -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-shell glass-panel reveal">
+          <div class="section-header">
+            <div>
+              <span class="section-badge mono">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+                </svg>
+                TAPE_OUT_ARCHIVE
+              </span>
+              <h2 class="section-title">Projects</h2>
+            </div>
+            <a href="https://github.com/dev-gothi" target="_blank" rel="noopener" class="section-link mono">
+              ALL_REPOS
+              <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="projects-grid">
+            <!-- Project 1: Elevator Controller Design -->
+            <article
+              class="project-card glass-subpanel"
+              data-accent="purple"
+              data-title="Elevator Controller Design"
+              data-description="Designed a 4-floor elevator controller in Verilog/SystemVerilog using a 4-state FSM (Idle, Move Up, Move Down, Emergency) with separate next-state, state-register, and output logic. Includes a priority encoder for floor requests, emergency stop handling that halts the motor and keeps the door closed, synchronous reset to ground floor with the door open, and testbench verification simulated on EDA Playground using Aldec Riviera-PRO."
+              data-tags="Verilog, SystemVerilog, FSM, EDA Playground, Aldec Riviera-PRO"
+              data-live=""
+              data-repo="https://github.com/dev-gothi/Verilog-Projects/tree/main/Elevator%20Controller%20Design"
+              data-gallery=""
+            >
+              <div class="project-thumb">
+                <img src="assets/proj-elevator.jpg" alt="Elevator Controller Design in Verilog" class="project-img" />
+              </div>
+              <div class="project-body">
+                <h3 class="card-title">Elevator Controller Design</h3>
+                <p class="card-text">
+                  4-floor Verilog FSM controller with priority encoder, emergency stop &amp; waveform verification.
+                </p>
+                <div class="project-footer">
+                  <div class="tag-row">
+                    <span class="tag">Verilog</span>
+                    <span class="tag">FSM</span>
+                    <span class="tag">EDA</span>
+                  </div>
+                  <button class="icon-open-btn" aria-label="View Elevator Controller Design details">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 2: Environmental Monitoring System -->
+            <article
+              class="project-card glass-subpanel"
+              data-accent="orange"
+              data-title="Environmental Monitoring System"
+              data-description="Dual ESP32 + Ra-02 LoRa wireless environmental monitoring system (MakerNova IoT) featuring an ILI9341 SPI TFT receiver display and a real-time MQTT live dashboard. Integrates BME280 (temperature, humidity, pressure, altitude), MQ135 (AQI, CO2, NH3, alcohol, benzene, smoke), HC-SR04 ultrasonic distance sensor, TCS34725 RGB color sensor, and BNO085 3D orientation (yaw, pitch, roll)."
+              data-tags="ESP32, LoRa Ra-02, MQTT, BME280, MQ135, BNO085"
+              data-live=""
+              data-repo=""
+              data-gallery="assets/env-hardware.jpg|Transmitter &amp; Receiver Hardware (ESP32 + LoRa + ILI9341 TFT),assets/env-dashboard.png|MakerNova IoT Live MQTT Dashboard"
+            >
+              <div class="project-thumb">
+                <img src="assets/proj-env.jpg" alt="Environmental Monitoring System" class="project-img" />
+              </div>
+              <div class="project-body">
+                <h3 class="card-title">Environmental Monitoring System</h3>
+                <p class="card-text">
+                  ESP32 + LoRa multi-sensor station with TFT receiver &amp; live MQTT dashboard.
+                </p>
+                <div class="project-footer">
+                  <div class="tag-row">
+                    <span class="tag">ESP32</span>
+                    <span class="tag">LoRa</span>
+                    <span class="tag">MQTT</span>
+                  </div>
+                  <button class="icon-open-btn" aria-label="View Environmental Monitoring System details">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 3: Expense Tracker -->
+            <article
+              class="project-card glass-subpanel"
+              data-accent="blue"
+              data-title="Expense Tracker"
+              data-description="Command-line expense tracker (DG Expense Tracker) built with Python 3 and Pandas around a stateful ExpenseTracker OOP class. Supports logging expenses with category filtering, deleting entries with clean re-indexing, category-wise budget limits with overspend warnings, exporting formatted summary reports, and persistent CSV/JSON storage across runs."
+              data-tags="Python, Pandas, JSON, CSV, OOP, CLI"
+              data-live=""
+              data-repo="https://github.com/dev-gothi/Python-Projects/tree/main/ExpenseTracker"
+              data-gallery=""
+            >
+              <div class="project-thumb">
+                <img src="assets/proj-expense.jpg" alt="Expense Tracker in Python" class="project-img" />
+              </div>
+              <div class="project-body">
+                <h3 class="card-title">Expense Tracker</h3>
+                <p class="card-text">
+                  Python &amp; Pandas CLI tracker with budget alerts, summaries &amp; CSV/JSON storage.
+                </p>
+                <div class="project-footer">
+                  <div class="tag-row">
+                    <span class="tag">Python</span>
+                    <span class="tag">Pandas</span>
+                    <span class="tag">JSON</span>
+                  </div>
+                  <button class="icon-open-btn" aria-label="View Expense Tracker details">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 4: University Student Analysis Dashboard -->
+            <article
+              class="project-card glass-subpanel"
+              data-accent="violet"
+              data-title="University Student Analysis Dashboard"
+              data-description="Interactive data analytics dashboard built with Python, Pandas, NumPy, and Streamlit around a custom Studentdata class. Evaluates department-wise average scores, ranks top performers, computes attendance-to-score statistical correlations, flags at-risk students below combined thresholds for early intervention, and provides dynamic department filtering with sortable interactive tables."
+              data-tags="Python, Pandas, NumPy, Streamlit, Data Analysis"
+              data-live=""
+              data-repo="https://github.com/dev-gothi/Python-Projects/tree/main/University%20Student%20Analysis"
+              data-gallery=""
+            >
+              <div class="project-thumb">
+                <img src="assets/proj-student.jpg" alt="University Student Analysis Dashboard" class="project-img" />
+              </div>
+              <div class="project-body">
+                <h3 class="card-title">University Student Analysis Dashboard</h3>
+                <p class="card-text">
+                  Streamlit analytics app for GPA, attendance correlation &amp; at-risk detection.
+                </p>
+                <div class="project-footer">
+                  <div class="tag-row">
+                    <span class="tag">Pandas</span>
+                    <span class="tag">NumPy</span>
+                    <span class="tag">Streamlit</span>
+                  </div>
+                  <button class="icon-open-btn" aria-label="View University Student Analysis Dashboard details">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. CONTACT SECTION (I/O INTERFACE — SIGNAL LINK)
+         ========================================================= -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="io-shell glass-panel reveal">
+          <!-- Centered Header matching reference I/O Interface design -->
+          <div class="io-header">
+            <span class="io-pill mono">
+              <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="6" y="6" width="12" height="12" rx="2" />
+                <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+              </svg>
+              I/O Interface
+            </span>
+            <h2 class="io-title">
+              Establish a <span class="io-gradient">Signal Link</span>
+            </h2>
+            <p class="io-subtitle">
+              Open a communication channel &mdash; whether it's about VLSI designs, circuit
+              collaborations, internships, or just a quick hello.
+            </p>
+          </div>
+
+          <div class="io-grid">
+            <!-- Left: Direct Port Info -->
+            <aside class="io-ports">
+              <div class="io-port-card glass-subpanel">
+                <div class="io-port-head mono">
+                  <span class="pulse-dot"></span>
+                  <span>LINK_CHANNELS // READY</span>
+                </div>
+                <p class="card-text">
+                  Direct communication ports monitored daily. Typical ACK latency under 24 hours.
+                </p>
+
+                <div class="contact-cards">
+                  <a href="mailto:dev030807@gmail.com" class="contact-card">
+                    <span class="circle-icon circle-cyan" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M2 6a2 2 0 012-2h16a2 2 0 012 2v.4l-10 6.25L2 6.4V6zm0 2.76V18a2 2 0 002 2h16a2 2 0 002-2V8.76l-9.47 5.92a1 1 0 01-1.06 0L2 8.76z" />
+                      </svg>
+                    </span>
+                    <div>
+                      <span class="info-label mono">TX_EMAIL</span>
+                      <strong class="info-value">dev030807@gmail.com</strong>
+                    </div>
+                  </a>
+
+                  <div class="contact-card">
+                    <span class="circle-icon circle-emerald" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C7.86 2 4.5 5.36 4.5 9.5c0 5.15 6.4 11.72 6.67 12a1.15 1.15 0 001.66 0c.27-.28 6.67-6.85 6.67-12C19.5 5.36 16.14 2 12 2zm0 10.5a3 3 0 110-6 3 3 0 010 6z" />
+                      </svg>
+                    </span>
+                    <div>
+                      <span class="info-label mono">LOC_NODE</span>
+                      <strong class="info-value">Surat, India</strong>
+                    </div>
+                  </div>
+
+                  <a href="tel:+918866599719" class="contact-card">
+                    <span class="circle-icon circle-violet" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.25 1.02l-2.2 2.19z" />
+                      </svg>
+                    </span>
+                    <div>
+                      <span class="info-label mono">RX_PHONE</span>
+                      <strong class="info-value">+91 88665 99719</strong>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Right: Transmit a Signal Card -->
+            <div class="signal-card glass-subpanel">
+              <div class="signal-card-head">
+                <span class="signal-chip-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                    <rect x="6" y="6" width="12" height="12" rx="2" />
+                    <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="signal-card-title">Transmit a Signal</h3>
+                  <span class="signal-sub mono">PROTOCOL: SECURE_HANDSHAKE</span>
+                </div>
+              </div>
+
+              <!-- 3-Step Visual Stepper matching uploaded photo -->
+              <div class="signal-stepper" id="signalStepper" aria-label="Transmission progress">
+                <div class="step-node active" data-step="1" title="Identity">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="6" y="6" width="12" height="12" rx="2" />
+                    <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+                  </svg>
+                </div>
+                <div class="step-line" data-line="1"></div>
+                <div class="step-node" data-step="2" title="Payload">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                    <path d="M14 2v6h6M8 13h8M8 17h5" />
+                  </svg>
+                </div>
+                <div class="step-line" data-line="2"></div>
+                <div class="step-node" data-step="3" title="Transmit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                  </svg>
+                </div>
+              </div>
+
+              <form class="contact-form" id="contactForm" novalidate>
+                <label class="form-field">
+                  <span class="field-label-row mono">
+                    <span>
+                      <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 20a8 8 0 0116 0" />
+                      </svg>
+                      FULL NAME <em class="req">*</em>
+                    </span>
+                  </span>
+                  <input type="text" name="name" id="nameInput" placeholder="Enter your full name" required />
+                </label>
+
+                <label class="form-field">
+                  <span class="field-label-row mono">
+                    <span>
+                      <svg class="icon-xs" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M2 6a2 2 0 012-2h16a2 2 0 012 2v.4l-10 6.25L2 6.4V6zm0 2.76V18a2 2 0 002 2h16a2 2 0 002-2V8.76l-9.47 5.92a1 1 0 01-1.06 0L2 8.76z" />
+                      </svg>
+                      EMAIL ADDRESS <em class="req">*</em>
+                    </span>
+                    <span class="verify-pill" id="emailVerifyStatus">
+                      <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <path d="M9 12l2 2 4-4" />
+                      </svg>
+                      Real-time verification
+                    </span>
+                  </span>
+                  <input type="email" name="email" id="emailInput" placeholder="name@gmail.com" required />
+                </label>
+
+                <label class="form-field">
+                  <span class="field-label-row mono">
+                    <span>
+                      <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 7h16M4 12h16M4 17h10" />
+                      </svg>
+                      SIGNAL SUBJECT <em class="req">*</em>
+                    </span>
+                  </span>
+                  <input type="text" name="subject" id="subjectInput" placeholder="VLSI role / RTL collaboration / Internship" required />
+                </label>
+
+                <label class="form-field">
+                  <span class="field-label-row mono">
+                    <span>
+                      <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+                      </svg>
+                      MESSAGE PAYLOAD <em class="req">*</em>
+                    </span>
+                  </span>
+                  <textarea
+                    name="message"
+                    id="messageInput"
+                    rows="3"
+                    placeholder="Share details about the opportunity, project spec, or question..."
+                    required
+                  ></textarea>
+                </label>
+
+                <button type="submit" class="btn btn-cyan btn-submit">
+                  Transmit Signal
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       9. FOOTER (Minimal & Centered)
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; <span id="year">2026</span> Dev Gothi. All rights reserved.</p>
+
+      <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+        <span class="top-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+          </svg>
+        </span>
+        <span>Back to Top</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card glass-panel">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <span class="section-badge mono">DESIGN_SPEC</span>
+      <h3 class="modal-title" id="modalTitle">Project Title</h3>
+      <p class="card-text" id="modalDescription"></p>
+      <div class="modal-gallery" id="modalGallery" hidden></div>
+      <div class="tag-row" id="modalTags"></div>
+      <div class="modal-actions">
+        <a href="#" target="_blank" rel="noopener" class="btn btn-cyan" id="modalLive">
+          View Report / Demo
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+        <a href="#" target="_blank" rel="noopener" class="btn btn-glass" id="modalRepo">
+          Source / RTL Repo
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Credential Verification Modal -->
+  <div class="modal-overlay" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle" hidden>
+    <div class="modal-card glass-panel cert-modal-card">
+      <button class="modal-close" id="certModalClose" aria-label="Close credential modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="cert-modal-top mono">
+        <span class="section-badge" id="certModalKind">CERTIFICATION</span>
+        <span class="crypto-badge is-verified">VERIFIED</span>
+      </div>
+      <h3 class="modal-title" id="certModalTitle">Certificate Title</h3>
+      <p class="timeline-org mono" id="certModalIssuer">&gt; Issuer</p>
+      <p class="card-text" id="certModalSummary"></p>
+
+      <div class="cert-meta-grid mono">
+        <div>
+          <span class="info-label">ISSUED_DATE</span>
+          <strong id="certModalDate">2026</strong>
+        </div>
+        <div>
+          <span class="info-label">CREDENTIAL_ID</span>
+          <strong id="certModalId">ID</strong>
+        </div>
+        <div>
+          <span class="info-label">CHECKSUM</span>
+          <strong id="certModalChecksum">0x0000</strong>
+        </div>
+      </div>
+
+      <div class="tag-row" id="certModalTags"></div>
+      <div class="modal-actions">
+        <a href="#" target="_blank" rel="noopener" class="btn btn-cyan" id="certModalLink">
+          Verify Credential
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+        <button type="button" class="btn btn-glass" id="certModalRescan">
+          Re-run Decrypt
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
